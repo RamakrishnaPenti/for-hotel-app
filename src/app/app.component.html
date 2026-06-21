@@ -1,0 +1,130 @@
+<!-- tiffin-center.component.html -->
+<div class="app-wrapper">
+
+  <!-- LEFT: MENU PANEL -->
+  
+  <div class="menu-panel">
+    <div class="menu-grid">
+      <button
+        *ngFor="let item of menuItems"
+        class="menu-card"
+        [style.background]="item.color"
+        type="button"
+        (click)="addItem(item)"
+      >
+        <div class="title-icon" aria-hidden="true">
+          <i [class]="item.icon"></i>
+        </div>
+        <div class="item-name">{{ item.name }}</div>
+        <div class="item-price">₹{{ item.price }}</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT: BILL PANEL -->
+  <div class="bill-panel">
+<div class="toolbar-row">
+    <!-- <input
+      type="date"
+      class="form-control"
+      style="width: 180px;"
+      [(ngModel)]="selectedDate"
+      (change)="filterOrders()"> -->
+
+    <button class="btn btn-view btn-view-compact" type="button" (click)="openPopup()">
+      View Saved Orders
+    </button>
+</div>
+
+<div class="popup-overlay" *ngIf="showPopup">
+  <div class="popup-box">
+    <div class="popup-header">
+      <h3>Saved Orders</h3>
+      <button class="close-btn" (click)="closePopup()">×</button>
+    </div>
+
+    <div class="popup-filter">
+      <label for="popupDate">Filter by date</label>
+      <input
+        id="popupDate"
+        type="date"
+        [(ngModel)]="selectedDate"
+        (change)="filterOrders()"
+      />
+    </div>
+
+    <div class="order-list" *ngIf="filteredOrders.length > 0; else noOrders">
+      <div class="order-card" *ngFor="let order of filteredOrders">
+        <div class="order-card-header">
+          <strong>{{ order.orderId }}</strong>
+          <span>{{ order.orderDate | date: 'medium' }}</span>
+        </div>
+        <div class="order-meta">
+          <span>Customer: {{ order.customerName }}</span>
+          <span>Total: ₹{{ order.total }}</span>
+        </div>
+        <div class="order-items">
+          <div class="order-item" *ngFor="let item of order.items">
+            <span>{{ item.name }} x{{ item.qty }}</span>
+            <span>₹{{ item.price * item.qty }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noOrders>
+      <div class="empty-msg">No saved orders found for this date.</div>
+    </ng-template>
+  </div>
+</div>
+    <h2 class="panel-title bill-title">
+      <span class="title-icon">🧾</span> CUSTOMER BILL
+    </h2>
+
+    <div class="bill-table-wrapper">
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of bill" class="bill-row">
+            <td class="item-cell">{{ item.name }}</td>
+            <td class="qty-cell">
+              <div class="qty-controls">
+                <button class="qty-btn minus" (click)="removeItem(item)">−</button>
+                <span class="qty-value">{{ item.qty }}</span>
+                <button class="qty-btn plus" (click)="addItem({ name: item.name, price: item.price, color: '' ,icon:''})">+</button>
+              </div>
+            </td>
+            <td class="amount-cell">₹{{ item.price * item.qty }}</td>
+          </tr>
+
+          <tr *ngIf="bill.length === 0">
+            <td colspan="3" class="empty-msg">No items added yet. Click a menu item to start!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TOTAL ROW -->
+    <div class="total-bar">
+      <span class="total-label">Total</span>
+      <span class="total-amount">₹ {{ total }}</span>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="bill-actions">
+      <button class="btn btn-download" (click)="downloadBill()">
+        💾 Download Bill
+      </button>
+      <button class="btn btn-clear" (click)="clearBill()">
+        🗑️ Clear Bill
+      </button>
+    </div>
+  </div>
+
+</div>

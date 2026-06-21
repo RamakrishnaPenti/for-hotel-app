@@ -1,0 +1,445 @@
+  /* =========================================
+    TIFFIN CENTER — Component Styles
+    ========================================= */
+
+  /* ---------- Layout ---------- */
+  .app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    gap: 24px;
+    background: #fdf6e3;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+
+  /* ---------- Menu Panel ---------- */
+  .menu-panel,
+  .bill-panel {
+    flex: 0 0 calc(50% - 12px);
+    width: calc(50% - 12px);
+    box-sizing: border-box;
+  }
+
+  .menu-panel {
+    padding: 32px 28px;
+    border-right: 2px solid #e8dcc8;
+    background: #fffef8;
+    border-radius: 20px;
+  }
+
+  /* ---------- Bill Panel ---------- */
+  .bill-panel {
+    padding: 32px 24px;
+    background: #fff2f2;
+    border-radius: 20px;
+    border: 2px solid #f2c2c2;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* ---------- Shared Title ---------- */
+  .panel-title {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #9b1621;
+    letter-spacing: 1px;
+    margin: 0 0 28px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bill-title {
+    color: #b81d30;
+  }
+
+  .title-icon {
+    font-size: 1.5rem;
+  }
+
+  /* ---------- Menu Grid ---------- */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  /* ---------- Menu Card (button) ---------- */
+  .menu-card {
+    border: none;
+    border-radius: 14px;
+    padding: 22px 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    outline: none;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    filter: brightness(1.08);
+  }
+
+  .menu-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .item-name {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .item-price {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  /* ---------- Bill Table ---------- */
+  .bill-table-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    max-height: calc(100vh - 320px);
+  }
+
+  .bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .bill-table thead tr {
+    background: #1a1a2e;
+    color: #fff;
+  }
+
+  .bill-table thead th {
+    padding: 12px 10px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+  }
+
+  .bill-row {
+    border-bottom: 1px solid #f0ebe0;
+    transition: background 0.12s;
+  }
+
+  .bill-row:hover {
+    background: #fdf0e0;
+  }
+
+  .bill-table td {
+    padding: 10px 8px;
+    text-align: center;
+    color: #222;
+    font-size: 0.93rem;
+  }
+
+  .item-cell {
+    text-align: left !important;
+    font-weight: 600;
+  }
+
+  .amount-cell {
+    font-weight: 700;
+    color: #1a6b2e;
+  }
+
+  /* ---------- Qty Controls ---------- */
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .qty-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.12s, transform 0.1s;
+  }
+
+  .qty-btn.minus {
+    background: #e03d3d;
+    color: #fff;
+  }
+
+  .qty-btn.plus {
+    background: #2e9e4f;
+    color: #fff;
+  }
+
+  .qty-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+
+  .qty-value {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  /* ---------- Empty State ---------- */
+  .empty-msg {
+    padding: 32px 0 !important;
+    color: #aaa;
+    font-style: italic;
+    font-size: 0.88rem;
+  }
+
+  /* ---------- Total Bar ---------- */
+  .total-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #2e9e4f;
+    color: #fff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0 14px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(46, 158, 79, 0.3);
+  }
+
+  .total-label {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .total-amount {
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+
+  /* ---------- Bill Action Buttons ---------- */
+  .bill-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.15s, transform 0.12s, box-shadow 0.15s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .btn:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-download {
+    background: #2e9e4f;
+    color: #fff;
+  }
+
+  .btn-clear {
+    background: #e03d3d;
+    color: #fff;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .app-wrapper {
+      flex-direction: column;
+    }
+
+    .bill-panel {
+      flex: unset;
+      width: 100%;
+      border-right: none;
+      border-top: 2px solid #e8dcc8;
+    }
+
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bill-table-wrapper {
+      max-height: 300px;
+    }
+
+  }
+
+.popup-overlay {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: rgba(0,0,0,0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.popup-box {
+    width: 430px;
+    max-width: calc(100% - 40px);
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.popup-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.popup-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.popup-filter label {
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.order-list {
+    max-height: 320px;
+    overflow-y: auto;
+    display: grid;
+    gap: 12px;
+}
+
+.order-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 12px;
+    background: #fafafa;
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.order-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.order-items {
+    display: grid;
+    gap: 6px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+
+.empty-msg {
+    padding: 18px 8px;
+    text-align: center;
+    color: #555;
+}
+
+.toolbar-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.btn-view {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-view-compact {
+    min-width: 180px;
+    max-width: 190px;
+}
+
+.btn-view:hover {
+    opacity: 0.92;
+}
+
+  @media (max-width: 480px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 1.3rem;
+    }
+  }
